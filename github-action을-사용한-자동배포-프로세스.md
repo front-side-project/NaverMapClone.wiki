@@ -1,4 +1,3 @@
-# 작성중...
 # 기본 프로세스
 ![스크린샷 2021-07-16 오후 1 13 14](https://user-images.githubusercontent.com/34911173/125890697-d6af3210-432c-4893-bcc0-301cc87bde74.png)
 
