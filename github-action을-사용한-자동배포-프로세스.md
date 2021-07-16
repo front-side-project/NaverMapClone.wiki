@@ -3,17 +3,17 @@
 ![스크린샷 2021-07-16 오후 1 13 14](https://user-images.githubusercontent.com/34911173/125890697-d6af3210-432c-4893-bcc0-301cc87bde74.png)
 
 # 목차
-1. [EC2세팅하기](#EC2세팅하기)
+### 1. [EC2세팅하기](#EC2세팅하기)
 
-2. [S3생성](#S3생성)
+### 2. [S3생성](#S3생성)
 
-3. [CodeDeploy 어플리케이션 생성](#CodeDeploy-어플리케이션-생성)
+### 3. [IAM설정](#IAM설정)
 
-4. [IAM설정](#IAM설정)
+### 4. [CodeDeploy 어플리케이션 생성](#CodeDeploy-어플리케이션-생성)
 
-5. [github action yml파일 작성](#github-action-yml파일-작성)
+### 5. [github action yml파일 작성](#github-action-yml파일-작성)
 
-6. [appspec.yml작성](#appspec-작성)
+### 6. [appspec.yml작성](#appspec-작성)
 
 # EC2세팅하기
 EC2에 CodeDeploy에이전트를 설치해야 한다
@@ -67,7 +67,13 @@ sudo service codedeploy-agent status
 ```
 
 # S3생성
-# CodeDeploy 어플리케이션 생성
+S3는 서울region으로 EC2와 맞춰서 생성해줬습니다.
+
+따로 설정한 부분은 없습니다.
+
 # IAM설정
+
+# CodeDeploy 어플리케이션 생성
+
 # github action yml파일 작성
 # appspec 작성
