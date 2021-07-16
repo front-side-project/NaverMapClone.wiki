@@ -74,6 +74,53 @@ S3는 서울region으로 EC2와 맞춰서 생성해줬습니다.
 
 # IAM설정
 
+## EC2 IAM설정
+
+먼저 IAM콘솔로 갑니다. 
+
+1.역할에 들어가서
+
+2.역할만들기 버튼을 누릅니다.
+
+![스크린샷 2021-07-16 오후 5 39 43](https://user-images.githubusercontent.com/34911173/125919686-3dade3b8-dae8-49b9-9f38-71efeed1cd99.png)
+
+다음으로
+
+1. EC2를 선택한 후
+
+2. 다음을 누릅니다.
+
+![스크린샷 2021-07-16 오후 5 47 28](https://user-images.githubusercontent.com/34911173/125920433-037250ed-3351-411d-995d-4216c28e02aa.png)
+
+권한 정책중 아래 두가지를 검색해서 체크한 후 다음으로 넘어갑니다.
+
+1. AWSCodeDeployFullAccess
+
+2. AmazonS3FullAccess
+
+![스크린샷 2021-07-16 오후 5 51 12](https://user-images.githubusercontent.com/34911173/125920919-a29ef9e7-9d22-4694-86d0-4526d08e2ca1.png)
+
+[AmazonS3FullAccess 검색 예시]
+
+
+태그는 아무런 작업을 하지않고 넘어갔습니다.
+
+검토에서 적절한 이름을 설정해주고 역할을 만들어 줍니다.
+
+EC2로 가서 만들어준 IAM을 설정해 줍니다.
+
+해당 인스턴스에 가서 우클릭 후 
+
+1. 보안탭으로 간 후
+
+2. IAM역할 수정으로 들어갑니다.
+
+![스크린샷 2021-07-16 오후 5 55 18](https://user-images.githubusercontent.com/34911173/125921656-3ee1805c-ad33-4831-b5b8-3f40b2c1cee2.png)
+
+이후에 만들어둔 IAM역할을 추가한 후 저장합니다.
+
+![스크린샷 2021-07-16 오후 5 58 10](https://user-images.githubusercontent.com/34911173/125922150-d6596315-84bc-48d1-bfe7-0b1e4a93f5f9.png)
+
 # CodeDeploy 어플리케이션 생성
 
 # github action yml파일 작성
