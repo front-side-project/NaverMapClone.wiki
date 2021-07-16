@@ -175,6 +175,39 @@ IAM콘솔로 갑니다.
 
 > 결과로 나온 엑세스 키 ID등 정보는 .csv로 꼭 저장합니다.
 
+## github에 key등록
+
+github에서 aws에 접근하기 위해 key를 등록해줍니다.
+
+레포지토리로 가서
+
+1. Setting으로 들어간다음
+
+2. Secrets탭으로 갑니다.
+
+3. New repository secret버튼을 눌러 IAM에서 생성한 사용자의 Access Key ID, Secret_Access_key, Region을 저장해줍니다. 
+
+![image](https://user-images.githubusercontent.com/34911173/125959746-9795ca3b-7ca6-4b51-8558-d9d52acbd735.png)
+
+## EC2 awscli에 등록
+
+EC2에 awscli를 설치 후 사용자 등록을 합니다.
+
+```bash
+# 설치
+$ sudo apt update
+$ sudo apt install awscli
+
+# 사용자 설정
+$ aws configure
+
+AWS Access Key ID [None]: Access_key_ID 입력
+AWS Secret Access Key [None]:  Secret_Access_Key 입력
+Default region name [None]: ap-northeast-2
+Default output format [None]: 그냥 Enter 입력
+```
+
+
 # CodeDeploy 어플리케이션 생성
 
 CodeDeploy 서울 region 콘솔에 가서
@@ -214,4 +247,143 @@ CodeDeploy 서울 region 콘솔에 가서
 6. 마지막으로 로드 밸런서에서 로드 밸런싱 활성화 체크를 풀어준 뒤 배포 그룹을 생성해줍니다.
 
 # github action yml파일 작성
+
+github 레포지토리에 가서 github action을 작성해줍니다.
+
+CI WorkFlow중에서 node.js를 선택한다.
+
+![image](https://user-images.githubusercontent.com/34911173/125960781-ba7e2643-8073-494c-bc1d-c2b208848d68.png)
+
+yml파일을 작성한다.
+
+```yaml
+name: ServerDeploy
+on:
+  push:
+    branches:
+      - server  # 타겟 브랜치를 설정한다.
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 브랜치에 checkout해 코드를 가져온다
+      - name: Checkout source code.
+        uses: actions/checkout@v2
+      # node 버전을 확인한다.
+      - name: Check Node v
+        run: node -v
+      # 직업폴더를 설정 한 수 의존 파일을 설치한다.
+      - name: Install Dependencies
+        working-directory: ./server
+        run: yarn install --frozen-lockfile
+      # Build한다
+      - name: Build # Fastify Build and Start
+        working-directory: ./server
+        run: yarn build
+      # S3에 올리기 전에 zip으로 압축한다.
+      - name: zip create
+        working-directory: ./server/dist
+        run: zip -qq -r ./server.zip .
+        shell: bash
+     # AWS 사용자 정보를 입력한다.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+      # S3에 올린다.
+      - name: Upload to S3 # Upload build file to S3
+        working-directory: ./server
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      # aws s3 cp --region ap-northeast-2 **./server.zip** s3://**S3버킷이름/S3에서-업로드하고자-하는-폴더**/**server.zip** 원하는 이름대로 수정한다.
+        run: |
+          aws s3 cp --region ap-northeast-2 ./server.zip s3://mapclone-server/server/server.zip
+      - name: Deploy # Deploy to EC2
+        working-directory: ./server
+        run: aws deploy create-deployment
+          --application-name **Code Deploy 어플리케이션 이름**
+          --deployment-config-name CodeDeployDefault.AllAtOnce
+          --deployment-group-name **Code Deploy 그룹 이름**
+          --s3-location bucket=**S3버킷이름**,key=**S3폴더이름/파일이름.zip**,bundleType=zip
+```
+
+위의 작업으로 S3까지 업로드 할 수 있다.
+
 # appspec 작성
+
+## appspec.yml
+
+배포해야할 root경로에 appspec.yml파일을 생성한다.
+
+이름이 꼭 appspec.yml이여야 한다.
+
+```yaml
+version: 0.0
+os: linux
+files:
+  - source: /
+    destination: /home/ubuntu/server
+    overwrite: yes
+permissions:
+  - object: /home/ubuntu/server
+    owner: ubuntu
+    group: ubuntu
+    mode: 755
+hooks:
+  BeforeInstall:
+    - location: scripts/before_install.sh
+      timeout: 300
+      runas: ubuntu
+  AfterInstall:
+    - location: scripts/after_install.sh
+      timeout: 300
+      runas: ubuntu
+  ApplicationStart:
+    - location: scripts/application_start.sh
+      timeout: 300
+      runas: ubuntu
+
+```
+
+## before_install.sh
+
+Code deploy가 돌아가는 환경에서 node는 설치된 상태지만 npm이 없다.
+
+이에 npm을 따로 설치해줘야 한다.
+
+```shell
+#!/bin/bash
+
+# Install node.js
+curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash -
+sudo apt install -y nodejs
+sudo apt-get install npm -y
+node -v
+npm -v
+```
+
+## after_install.sh
+
+의존파일을 설치해준다.
+
+```shell
+#!/bin/bash
+cd /home/ubuntu/server
+sudo rm -rf ./node_modules
+sudo npm install
+```
+
+## application_start
+
+서버를 실행한다.
+
+```shell
+#!/bin/bash
+
+cd /home/ubuntu/server
+
+npm run start
+```
