@@ -16,10 +16,11 @@
 ### 6. [appspec.yml작성](#appspec-작성)
 
 # EC2세팅하기
-EC2에 CodeDeploy에이전트를 설치해야 한다
+EC2에 CodeDeploy에이전트를 설치해야 합니다.
+
 (https://docs.aws.amazon.com/ko_kr/codedeploy/latest/userguide/codedeploy-agent-operations-install-ubuntu.html)
 
-EC2의 ubuntu 버전이 16.04이상이기떄문에 아래의 방법대로 진행한다.
+EC2의 ubuntu 버전이 16.04이상이기떄문에 아래의 방법대로 진행합니다.
 
 ```bash
 sudo apt update
@@ -31,7 +32,7 @@ sudo apt install ruby-full
 ```bash
 sudo apt install wget
 ```
-다음으로는 홈으로 이동해 CodeDeploy리소스 키트 파일을 다운받는다.
+다음으로는 홈으로 이동해 CodeDeploy리소스 키트 파일을 다운받습니다.
 ```bash
 cd /home/ubuntu
 ```
@@ -42,13 +43,13 @@ wget https://**bucket-name**.s3.**region-identifier**.amazonaws.com/latest/insta
 
 aws-codedeploy-ap-northeast-2
 
-를 입력해주면 된다.
+를 입력해주면 됩니다.
 
 ```bash
 wget https://aws-codedeploy-ap-northeast-2.s3.ap-northeast-2.amazonaws.com/latest/install
 ```
 
-다운로드 받아진 install파일의 권한을 수정해준다.
+다운로드 받아진 install파일의 권한을 수정해줍니다.
 
 ```bash
 chmod +x ./install
@@ -60,7 +61,7 @@ Ubuntu 20.04 버전의 CodeDeploy 에이전트를 설치하려면 다음을 수�
 sudo ./install auto > /tmp/logfile
 ```
 
-설치가 완료된것을 확인하려면 다음 명령어를 실행한다.
+설치가 완료된것을 확인하려면 다음 명령어를 실행합니다.
 
 ```bash
 sudo service codedeploy-agent status
