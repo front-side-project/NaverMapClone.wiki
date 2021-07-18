@@ -13,18 +13,6 @@ create-react-app의 Typescript template를 사용했다.
 npx create-react-app react-app --template typescript
 ```
 
-셋업 후 App.tsx에서 다음과 같은 에러가 발생했다.
-
-```bash
-Could not find a declaration file for module 'react'....
-```
-
-react와 react-dom에 대한 types를 설치해줘서 해결했다.
-
-```bash
-yarn add @types/react @types/react-dom
-```
-
 # eslint prettier설정
 
 (출처: https://velog.io/@kmlee95/React-Typescript-eslint-prettier%EC%84%A4%EC%A0%95)
