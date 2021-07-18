@@ -3,7 +3,8 @@
 
 ## 1. [프로젝트 구성](#프로젝트-구성)
 ## 2. [eslint prettier설정](#eslint-prettier설정)
-## 3. [storybook설정](#storybook설정)
+## 3. [Alias설정](#Alias설정)
+## 4. [storybook설정](#storybook설정)
 
 # 프로젝트 구성
 
@@ -100,5 +101,119 @@ format on save 기능을 활성화 하기 위해서는 다음 설정을 vscode�
  ...
 }
 ```
+
+# Alias설정
+(출처: https://tigger.dev/entry/React-CRA-Typescript-%ED%99%98%EA%B2%BD%EC%97%90%EC%84%9C-Module-Alias-%EC%84%A4%EC%A0%95%ED%95%98%EA%B8%B0)
+
+## craco를 활용한 alias설정
+
+tsconfig.json에 직접 path를 설정하면 컴파일 도중에 설정이 초기화 되는 이슈가 있어 craco라는 라이브러리를 활용해서 셋업해야합니다.
+
+필요한 라이브러리를 설치합니다.
+
+```bash
+yarn add @craco/craco
+yarn add craco-alias --dev
+```
+
+루트 디렉토리에 tsconfig.paths.json파일을 만들어 줍니다.
+
+```json
+{
+  "compilerOptions":{
+     "baseUrl":".",
+     "paths":{
+        "@src/*":[
+           "src/*"
+        ],
+        "@components/*":[
+           "src/components/*"
+        ]
+     }
+  }
+}
+```
+
+다음으로 craco.config.js파일을 만들어 줍니다. 
+
+tsconfig에 tsconfig.paths.json과 craco-alias라이브러리를 세팅해줍니다.
+
+```javascript
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const CracoAlias = require('craco-alias'); 
+
+module.exports = { 
+  plugins: [ 
+    { 
+      plugin: CracoAlias, 
+      options: { 
+        source: 'tsconfig', 
+        baseUrl: '.', 
+        tsConfigPath: 'tsconfig.paths.json', 
+        debug: false, 
+      }, 
+    }, 
+  ], 
+}
+```
+
+위에 만들어준 파일들을 tsconfig.json에 추가해줍니다.
+
+extends와 include에 추가해줬습니다.
+
+```json
+{
+  "extends": "./tsconfig.paths.json",
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noFallthroughCasesInSwitch": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "src",
+    "craco.config.js"
+  ]
+}
+
+```
+
+마지막으로 package.json에 있는 scripts를 react-scripts에서 craco로 수정해줍니다.
+
+```json
+...
+  "scripts": {
+    "start": "craco start",
+    "build": "craco build",
+    "test": "craco test",
+    "eject": "react-scripts eject",
+  },
+...
+```
+
+## storybook alias설정
+
+tsconfig-paths-webpack-plugin을 설치해 준다.
+
+```bash
+yarn add tsconfig-paths-webpack-plugin --dev
+```
+
+
 
 # storybook설정
