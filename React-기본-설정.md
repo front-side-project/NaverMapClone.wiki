@@ -3,8 +3,8 @@
 
 ## 1. [프로젝트 구성](#프로젝트-구성)
 ## 2. [eslint prettier설정](#eslint-prettier설정)
-## 3. [Alias설정](#Alias설정)
-## 4. [storybook설정](#storybook설정)
+## 3. [storybook설정](#storybook설정)
+## 4. [Alias설정](#Alias설정)
 
 # 프로젝트 구성
 
@@ -100,6 +100,34 @@ format on save 기능을 활성화 하기 위해서는 다음 설정을 vscode�
     },
  ...
 }
+```
+
+# storybook설정
+
+루트 디렉토리에서 다음 명령어를 입력해준다.
+
+```bash
+npx sb init
+```
+
+## 문제점
+
+create-react-app으로 설치되는 react-scripts에서는 babel-loader 8.1.0버전을 사용한다.
+
+그러나 storybook init으로 설치하는 babel-loader는 8.2.2버전이다.
+
+버전을 맞춰주기 위해 node_modules의 babel-loader를 삭제한 후 새로 설치해 준다.
+
+```bash
+yarn add babel-loader@8.1.0
+```
+
+다음 명령어로 storybook을 실행시킬 수 있다.
+
+http://localhost:6006에 열린다.
+
+```bash
+yarn storybook
 ```
 
 # Alias설정
@@ -214,6 +242,25 @@ tsconfig-paths-webpack-plugin을 설치해 준다.
 yarn add tsconfig-paths-webpack-plugin --dev
 ```
 
+.storybook/main.js에 TsconfigPathsPlugin을 추가해준다.
 
+```javascript
+const TsconfigPathsPlugin  = require('tsconfig-paths-webpack-plugin')
 
-# storybook설정
+module.exports = {
+  "stories": [
+    '../src/**/*.stories.mdx',
+    '../src/**/*.stories.@(js|jsx|ts|tsx)',
+    '../src/**/**/*.stories.@(js|jsx|ts|tsx)',
+  ],
+  "addons": [
+    "@storybook/addon-links",
+    "@storybook/addon-essentials",
+    "@storybook/preset-create-react-app"
+  ],
+  webpackFinal: async (config) => {
+    config.resolve.plugins.push(new TsconfigPathsPlugin({}));
+    return config;
+  },
+}
+```
