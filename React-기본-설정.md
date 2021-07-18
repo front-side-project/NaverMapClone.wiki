@@ -222,6 +222,7 @@ extends와 include에 추가해줬습니다.
 ```
 
 ## storybook alias설정
+(출처: https://bugtypekr.tistory.com/84)
 
 tsconfig-paths-webpack-plugin을 설치해 준다.
 
