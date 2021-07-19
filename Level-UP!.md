@@ -35,7 +35,7 @@
 # BE
  ## Server
  - nodejs
- - fasity
+ - fastify
  - typeScript
  ## DB
  - postgresql
