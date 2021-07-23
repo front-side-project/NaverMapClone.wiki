@@ -45,6 +45,8 @@ describe('FavoriteButton', () => {
 
 이때 `favoritename`인 **맛집 리스트**와 `length`인 **4**가 잘 랜더링 됐는지 `getByText`로 확인해줍니다. 
 
+테스트에 통과할 수 있도록 FavoriteButton컴포넌트를 작성해줍니다.
+
 이후 yarn test를 입력하면
 
 ![image](https://user-images.githubusercontent.com/34911173/126749821-7412aa8d-ad96-4024-980e-aa6434b7ade6.png)
