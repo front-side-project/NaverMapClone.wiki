@@ -258,3 +258,12 @@ react-script와 yarn add로 설치한 패키지가 버전이 달라서 실행이
 해당 경우에 버전을 맞춰서 설정해야 합니다.
 
 https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%97%90%EB%9F%ACcontext.getPhysicalFilename-is-not-a-function
+
+# lint-staged
+커밋 전 eslint를 확인하는 lint-staged를 설정한다.
+
+```
+npx mrm lint-staged
+```
+
+https://velog.io/@do_dadu/husky-lint-staged%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EC%9E%90-sub-ESLint-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%98%EA%B8%B0
