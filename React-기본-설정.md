@@ -252,3 +252,9 @@ module.exports = {
   },
 }
 ```
+# 셋업 후 버전 체크
+react-script와 yarn add로 설치한 패키지가 버전이 달라서 실행이 안될수도 있습니다.
+
+해당 경우에 버전을 맞춰서 설정해야 합니다.
+
+https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%97%90%EB%9F%ACcontext.getPhysicalFilename-is-not-a-function
