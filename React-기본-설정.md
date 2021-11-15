@@ -20,10 +20,10 @@ npx create-react-app react-app --template typescript
 필요한 패키지들을 설치해준다.
 
 ```bash
-yarn add eslint prettier -dev 
-yarn add @typescript-eslint/eslint-plugin @typescript-eslint/parser -dev 
-yarn add eslint-config-airbnb -dev 
-yarn add eslint-config-prettier eslint-plugin-prettier -dev 
+yarn add eslint prettier --dev 
+yarn add @typescript-eslint/eslint-plugin @typescript-eslint/parser --dev 
+yarn add eslint-config-airbnb --dev 
+yarn add eslint-config-prettier eslint-plugin-prettier --dev 
 ```
 
 - `@typescript-eslint/eslint-plugin`: TypeScript관련 lint설정 플러그인
