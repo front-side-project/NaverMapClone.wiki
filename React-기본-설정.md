@@ -257,9 +257,6 @@ react-script와 yarn add로 설치한 패키지가 버전이 달라서 실행이
 
 https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%97%90%EB%9F%ACcontext.getPhysicalFilename-is-not-a-function
 
-# lint-staged
-커밋 전 eslint를 확인하는 lint-staged를 설정한다.
-
 # eslint 설정 오류
 설정 후 다음과 같은 오류가 생긴다면 eslint를 upgrade해줘야 한다.
 
@@ -269,6 +266,25 @@ npm upgrade -R eslint
 
 https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%97%90%EB%9F%ACcontext.getPhysicalFilename-is-not-a-function
 
+위 과정에서 오류가 나면 
+
+`react-script: 4.0.3`기준으로 아래와 같이 라이브러리 버전을 맞춘 후 `node-modules`와 `yarn.lock`을 삭제 후 다시 설치 한다.
+
+```
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^5.3.1",
+    "@typescript-eslint/parser": "^5.3.1",
+    "craco-alias": "^3.0.1",
+    "eslint": "7.11.0",
+    "eslint-config-airbnb": "^19.0.0",
+    "eslint-config-prettier": "^8.3.0",
+    "eslint-plugin-prettier": "^4.0.0",
+    "prettier": "^2.4.1"
+  }
+```
+
+# lint-staged
+커밋 전 eslint를 확인하는 lint-staged를 설정한다.
 
 ```
 npx mrm lint-staged
