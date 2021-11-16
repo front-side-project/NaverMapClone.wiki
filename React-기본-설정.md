@@ -23,14 +23,13 @@ npx create-react-app react-app --template typescript
 yarn add eslint prettier --dev 
 yarn add @typescript-eslint/eslint-plugin @typescript-eslint/parser --dev 
 yarn add eslint-config-airbnb --dev 
-yarn add eslint-config-prettier eslint-plugin-prettier --dev 
 ```
 
 - `@typescript-eslint/eslint-plugin`: TypeScript관련 lint설정 플러그인
 - `@typescript-eslint/parser`: Typescript 파싱용 플러그인
 - `eslint-config-airbnb`: airbnb 코드 컨벤션 플러그인
 - `eslint-config-prettier`: prettier와 출돌을 일으키는 eslint 비활성화
-- `eslint-plugin-prettier`: prettier에서 인식하는 오류를 Eslint오류로 출력
+
 
 ## .eslintrc.js
 ```javascript
