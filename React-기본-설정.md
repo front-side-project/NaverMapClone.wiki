@@ -260,6 +260,16 @@ https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%9
 # lint-staged
 커밋 전 eslint를 확인하는 lint-staged를 설정한다.
 
+# eslint 설정 오류
+설정 후 다음과 같은 오류가 생긴다면 eslint를 upgrade해줘야 한다.
+
+```
+npm upgrade -R eslint
+```
+
+https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%97%90%EB%9F%ACcontext.getPhysicalFilename-is-not-a-function
+
+
 ```
 npx mrm lint-staged
 ```
