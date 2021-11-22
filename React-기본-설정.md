@@ -211,7 +211,7 @@ extends와 include에 추가해줬습니다.
 ```
 
 마지막으로 package.json에 있는 scripts를 react-scripts에서 craco로 수정해줍니다.
-
+## package.json
 ```json
 ...
   "scripts": {
