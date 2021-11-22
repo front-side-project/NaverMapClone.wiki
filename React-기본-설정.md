@@ -23,7 +23,9 @@ npx create-react-app react-app --template typescript
 yarn add eslint@7.11.0 prettier --dev 
 yarn add @typescript-eslint/eslint-plugin @typescript-eslint/parser --dev 
 yarn add eslint-config-airbnb --dev 
+yarn add eslint-config-prettier eslint-plugin-prettier --dev
 ```
+
 
 - `@typescript-eslint/eslint-plugin`: TypeScript관련 lint설정 플러그인
 - `@typescript-eslint/parser`: Typescript 파싱용 플러그인
@@ -131,6 +133,7 @@ yarn add craco-alias --dev
 
 루트 디렉토리에 tsconfig.paths.json파일을 만들어 줍니다.
 
+## tsconfig.paths.json
 ```json
 {
   "compilerOptions":{
@@ -151,6 +154,7 @@ yarn add craco-alias --dev
 
 tsconfig에 tsconfig.paths.json과 craco-alias라이브러리를 세팅해줍니다.
 
+## craco.config.js
 ```javascript
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const CracoAlias = require('craco-alias'); 
@@ -173,7 +177,7 @@ module.exports = {
 위에 만들어준 파일들을 tsconfig.json에 추가해줍니다.
 
 extends와 include에 추가해줬습니다.
-
+## tsconfig.json
 ```json
 {
   "extends": "./tsconfig.paths.json",
@@ -282,6 +286,7 @@ https://velog.io/@qhgus/React-ESLint-prettier-%EC%84%B8%ED%8C%85-%ED%9B%84-%EC%9
     "prettier": "^2.4.1"
   }
 ```
+
 
 # lint-staged
 커밋 전 eslint를 확인하는 lint-staged를 설정한다.
